@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Human blind check</title>
+<style>
+  :root { --ink:#1c1c1a; --soft:#5d5b55; --line:#e2e0da; --paper:#fafaf8; --card:#ffffff; --tint:#f3f1ea; --stop:#9b1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  #app { max-width:1320px; margin:0 auto; padding:28px 28px 64px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:18px; margin:26px 0 8px; }
+  p { margin:0 0 12px; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  .narrow { max-width:780px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  .top { display:flex; align-items:center; gap:16px; margin-bottom:18px; flex-wrap:wrap; }
+  .count { font-weight:650; font-size:18px; }
+  .bar { flex:1; min-width:140px; height:8px; background:var(--line); border-radius:8px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--ink); }
+  .linkish { background:none; border:0; padding:0; color:var(--soft); font:inherit; text-decoration:underline; cursor:pointer; }
+  .cols { display:grid; grid-template-columns:minmax(340px,460px) 1fr; gap:24px; align-items:start; }
+  .left { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+  .label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin:0 0 4px; }
+  .line { margin:0 0 16px; font-size:17px; }
+  .opts { display:grid; gap:8px; margin:6px 0 14px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; background:var(--card); }
+  .opt.on { border-color:var(--ink); background:var(--tint); }
+  .opt input { margin-top:5px; }
+  .opt b { display:block; }
+  .opt small { color:var(--soft); }
+  .tick { display:flex; gap:10px; align-items:flex-start; margin:0 0 14px; cursor:pointer; }
+  .tick input { margin-top:5px; }
+  textarea { width:100%; min-height:74px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; background:var(--card); color:var(--ink); }
+  .btn { background:var(--ink); color:#fff; border:0; border-radius:10px; padding:11px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  .btn[disabled] { opacity:.4; cursor:default; }
+  .btn.quiet { background:var(--card); color:var(--ink); border:1px solid var(--ink); }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+  .need { color:var(--stop); margin:8px 0 0; }
+  .hint { color:var(--soft); font-size:14px; margin:10px 0 0; }
+  pre.rec { margin:0; white-space:pre-wrap; word-break:break-word; font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  pre.rec .q { background:var(--tint); }
+  pre.rec .t { font-weight:700; }
+  .answer { border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
+  .legend { color:var(--soft); font-size:14px; margin:0 0 12px; }
+  .legend span.q { background:var(--tint); padding:1px 5px; border-radius:4px; }
+  @media (max-width: 900px) { #app { padding:18px 14px 48px; } .cols { grid-template-columns:1fr; } .left { position:static; max-height:none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const PACKET_SHA256 = "__PACKET_SHA256__";
+const PACKET = "__PACKET_JSON__";
+const TEST = new URLSearchParams(location.search).has("test");
+const STORE_KEY = (TEST ? "human-check-test:" : "human-check:") + PACKET_SHA256.slice(0, 16);
+const NAMES = { supported: "Supported", overclaims: "Says more than the record", contradicted: "Contradicts the record" };
+const app = document.getElementById("app");
+
+function fresh() {
+  return { stage: "intro", practiceIndex: 0, practice: [], index: 0, answers: [], startedAt: null, finishedAt: null, elapsed: 0, draft: null };
+}
+function loadState() {
+  try { const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+let storageOk = true;
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+}
+let state = loadState() || fresh();
+
+/* Time on the current item, counted only while the page is visible. */
+let tickFrom = document.hidden ? null : Date.now();
+function settle() { if (tickFrom !== null) { state.elapsed += (Date.now() - tickFrom) / 1000; tickFrom = document.hidden ? null : Date.now(); } }
+document.addEventListener("visibilitychange", () => { if (document.hidden) { settle(); tickFrom = null; saveState(); } else { tickFrom = Date.now(); } });
+setInterval(() => { if (state.stage === "items") { settle(); saveState(); } }, 5000);
+window.addEventListener("beforeunload", () => { settle(); keepDraft(); saveState(); });
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function recordHtml(rec) {
+  return JSON.stringify(rec, null, 1).split("\n").map(line => {
+    const t = line.trim(), e = esc(line);
+    if (t.startsWith('"excerpt"')) return '<span class="q">' + e + "</span>";
+    if (t.startsWith('"event_time"') || t.startsWith('"observed_at"')) return '<span class="t">' + e + "</span>";
+    return e;
+  }).join("\n");
+}
+function exportData() {
+  settle();
+  return {
+    packet_sha256: PACKET_SHA256, test: TEST, labeller: "Nathan Hays",
+    started_at: state.startedAt, finished_at: state.finishedAt,
+    complete: state.stage === "done", items_total: PACKET.items.length,
+    practice: state.practice, answers: state.answers,
+    state: { stage: state.stage, practiceIndex: state.practiceIndex, index: state.index },
+  };
+}
+function download() {
+  const data = exportData();
+  const name = (TEST ? "TEST-" : "") + (data.complete ? "human-check-answers.json" : "human-check-progress.json");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function restore(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const d = JSON.parse(reader.result);
+      if (d.packet_sha256 !== PACKET_SHA256) { alert("That file belongs to a different packet."); return; }
+      state = fresh();
+      state.practice = d.practice || []; state.answers = d.answers || [];
+      state.startedAt = d.started_at; state.finishedAt = d.finished_at;
+      state.stage = d.state.stage; state.practiceIndex = d.state.practiceIndex; state.index = d.answers.length;
+      if (state.index >= PACKET.items.length) state.stage = "done";
+      saveState(); render();
+    } catch (e) { alert("That file could not be read."); }
+  };
+  reader.readAsText(file);
+}
+
+function ruleHtml() {
+  const r = PACKET.rule, li = xs => "<ul>" + xs.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  return "<h2>What you are checking</h2>" + r.what.map(x => "<p>" + esc(x) + "</p>").join("") +
+    "<h2>The record</h2>" + li(r.record) + "<h2>How to judge</h2>" + li(r.how) +
+    "<h2>Verdicts</h2>" + li([r.verdicts.supported, r.verdicts.overclaims, r.verdicts.contradicted, r.verdicts.borderline]);
+}
+
+function formHtml(draft, showReasonNeed) {
+  const v = draft.verdict;
+  const opt = (id, n) => '<label class="opt' + (v === id ? " on" : "") + '"><input type="radio" name="verdict" value="' + id + '"' +
+    (v === id ? " checked" : "") + "><span><b>" + n + ". " + NAMES[id] + "</b></span></label>";
+  return '<div class="opts">' + opt("supported", 1) + opt("overclaims", 2) + opt("contradicted", 3) + "</div>" +
+    '<label class="tick"><input type="checkbox" id="borderline"' + (draft.borderline ? " checked" : "") +
+    "><span>Borderline: the call depends on how strictly a paraphrase or generalization is read</span></label>" +
+    '<p class="label">Reason' + (v && v !== "supported" ? " (needed)" : " (optional)") + "</p>" +
+    '<textarea id="reason" placeholder="One line: which claim, and what the record shows">' + esc(draft.reason || "") + "</textarea>" +
+    (showReasonNeed ? '<p class="need">Write one line of reason for a verdict other than Supported.</p>' : "");
+}
+function itemHtml(item, head, form, after) {
+  return '<div class="top">' + head + "</div>" +
+    '<div class="cols"><div class="left card">' +
+    '<p class="label">Why</p><p class="line">' + esc(item.why) + "</p>" +
+    '<p class="label">Act</p><p class="line">' + esc(item.act) + "</p>" + form + after + "</div>" +
+    '<div class="card"><p class="legend">The stored record. <span class="q">Shaded lines are excerpts</span> quoted from the source. Times in bold are event_time and observed_at.</p>' +
+    '<pre class="rec">' + recordHtml(item.record) + "</pre></div></div>";
+}
+function readDraft() {
+  const picked = document.querySelector('input[name="verdict"]:checked');
+  const reason = document.getElementById("reason"), b = document.getElementById("borderline");
+  if (!reason) return null;
+  return { verdict: picked ? picked.value : null, borderline: !!(b && b.checked), reason: reason.value };
+}
+function keepDraft() { const d = readDraft(); if (d && (state.stage === "items" || state.stage === "practice")) state.draft = d; }
+
+function render(flag) {
+  window.scrollTo(0, 0);
+  if (state.stage === "intro") return renderIntro();
+  if (state.stage === "practice") return renderPractice(flag);
+  if (state.stage === "ready") return renderReady();
+  if (state.stage === "items") return renderItem(flag);
+  return renderDone();
+}
+
+function renderIntro() {
+  app.innerHTML = '<div class="narrow"><h1>Human blind check</h1>' +
+    "<p>You will read " + PACKET.items.length + " pairs of public lines from the AI Village census map, each beside the record it was drawn from, and say whether the record supports the lines. Five practice pairs come first and are not counted.</p>" +
+    (TEST ? '<p class="need">Test mode: answers from this page are marked as a test.</p>' : "") +
+    ruleHtml() +
+    "<h2>While you label</h2><ul>" +
+    "<li>Use only the record on the page. Do not open the live source.</li>" +
+    "<li>Do not ask any agent about an item, and do not open the study or its repository.</li>" +
+    "<li>Items come in a fixed order. Once you save an item you cannot change it.</li>" +
+    "<li>Write one line of reason for any verdict other than Supported.</li>" +
+    "<li>You can stop at any time. This browser keeps your place. Use Download progress now and then as a backup.</li></ul>" +
+    '<div class="row"><button class="btn" id="go">Start the five practice pairs</button>' +
+    '<label class="linkish">Load saved progress<input type="file" id="load" accept="application/json" hidden></label></div>' +
+    (storageOk ? "" : '<p class="need">This browser is not saving your place. Download progress before you close the page.</p>') +
+    "</div>";
+  document.getElementById("go").onclick = () => { state.stage = "practice"; state.draft = null; saveState(); render(); };
+  document.getElementById("load").onchange = e => { if (e.target.files[0]) restore(e.target.files[0]); };
+}
+
+function wireForm(onSave) {
+  document.querySelectorAll('input[name="verdict"]').forEach(el => el.onchange = () => { keepDraft(); rerenderForm(); });
+  const save = document.getElementById("save");
+  if (save) save.onclick = onSave;
+}
+function rerenderForm() {
+  const holder = document.getElementById("form"), d = state.draft || { verdict: null, borderline: false, reason: "" };
+  const hadFocus = document.activeElement && document.activeElement.id === "reason";
+  holder.innerHTML = formHtml(d, false);
+  document.querySelectorAll('input[name="verdict"]').forEach(el => el.onchange = () => { keepDraft(); rerenderForm(); });
+  document.getElementById("save").disabled = !d.verdict;
+  if (hadFocus) document.getElementById("reason").focus();
+}
+
+function renderPractice(flag) {
+  const i = state.practiceIndex, item = PACKET.practice[i];
+  const shown = state.practice[i];
+  const d = state.draft || { verdict: null, borderline: false, reason: "" };
+  const head = '<span class="count">Practice ' + (i + 1) + " of " + PACKET.practice.length + '</span><span class="hint" style="margin:0">Not counted</span>';
+  let form, after;
+  if (!shown) {
+    form = '<div id="form">' + formHtml(d, flag === "need") + "</div>";
+    after = '<div class="row"><button class="btn" id="save"' + (d.verdict ? "" : " disabled") + ">Check my answer</button></div>";
+  } else {
+    const a = item.answer;
+    form = "<p><b>Your answer:</b> " + NAMES[shown.verdict] + (shown.borderline ? ", borderline" : "") + "</p>";
+    after = '<div class="answer"><p><b>The published study\'s answer:</b> ' + NAMES[a.verdict] + (a.borderline ? ", borderline" : "") + "</p><p>" + esc(a.why) + "</p>" +
+      '<div class="row"><button class="btn" id="next">' + (i + 1 < PACKET.practice.length ? "Next practice pair" : "Finish practice") + "</button></div></div>";
+  }
+  app.innerHTML = itemHtml(item, head, form, after);
+  if (!shown) {
+    wireForm(() => {
+      const cur = readDraft();
+      if (cur.verdict !== "supported" && !cur.reason.trim()) { state.draft = cur; return render("need"); }
+      state.practice[i] = { key: item.key, verdict: cur.verdict, borderline: cur.borderline, reason: cur.reason.trim() };
+      state.draft = null; saveState(); render();
+    });
+  } else {
+    document.getElementById("next").onclick = () => {
+      if (i + 1 < PACKET.practice.length) state.practiceIndex = i + 1; else state.stage = "ready";
+      state.draft = null; saveState(); render();
+    };
+  }
+}
+
+function renderReady() {
+  app.innerHTML = '<div class="narrow"><h1>Practice done</h1>' +
+    "<p>The " + PACKET.items.length + " counted items follow. The page shows no answers for them.</p>" +
+    "<ul><li>Once you save an item you cannot change it.</li><li>You can stop at any time and come back in this browser.</li></ul>" +
+    '<div class="row"><button class="btn" id="go">Start item 1</button></div></div>';
+  document.getElementById("go").onclick = () => {
+    state.stage = "items"; state.startedAt = state.startedAt || new Date().toISOString();
+    state.elapsed = 0; tickFrom = Date.now(); state.draft = null; saveState(); render();
+  };
+}
+
+function renderItem(flag) {
+  const i = state.index, total = PACKET.items.length, item = PACKET.items[i];
+  const d = state.draft || { verdict: null, borderline: false, reason: "" };
+  const head = '<span class="count">Item ' + (i + 1) + " of " + total + '</span><span class="bar"><i style="width:' + (100 * i / total).toFixed(1) + '%"></i></span>' +
+    '<button class="linkish" id="dl">Download progress</button>';
+  const form = '<div id="form">' + formHtml(d, flag === "need") + "</div>";
+  const after = '<div class="row"><button class="btn" id="save"' + (d.verdict ? "" : " disabled") + ">Save and go on</button></div>" +
+    '<p class="hint">Keys: 1, 2, 3 choose a verdict; B ticks borderline.' + (storageOk ? "" : " This browser is not saving your place: download progress before closing.") + "</p>";
+  app.innerHTML = itemHtml(item, head, form, after);
+  document.getElementById("dl").onclick = download;
+  wireForm(() => {
+    const cur = readDraft();
+    if (cur.verdict !== "supported" && !cur.reason.trim()) { state.draft = cur; return render("need"); }
+    settle();
+    state.answers.push({ position: i + 1, key: item.key, verdict: cur.verdict, borderline: cur.borderline, reason: cur.reason.trim(),
+      seconds: Math.round(state.elapsed), saved_at: new Date().toISOString() });
+    state.elapsed = 0; tickFrom = document.hidden ? null : Date.now(); state.draft = null;
+    if (i + 1 < total) state.index = i + 1; else { state.stage = "done"; state.finishedAt = new Date().toISOString(); }
+    saveState(); render();
+  });
+}
+
+function renderDone() {
+  const secs = state.answers.reduce((n, a) => n + (a.seconds || 0), 0);
+  app.innerHTML = '<div class="narrow"><h1>All ' + state.answers.length + " items are labelled</h1>" +
+    "<p>Time on the items: about " + Math.round(secs / 60) + " minutes.</p>" +
+    "<p>Download your answers, then tell Claude you are done. The file goes to your Downloads folder as human-check-answers.json.</p>" +
+    '<div class="row"><button class="btn" id="dl">Download answers</button></div></div>';
+  document.getElementById("dl").onclick = download;
+}
+
+document.addEventListener("keydown", e => {
+  if (state.stage !== "items" && state.stage !== "practice") return;
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey)) return;
+  const map = { "1": "supported", "2": "overclaims", "3": "contradicted" };
+  if (map[e.key]) {
+    const el = document.querySelector('input[name="verdict"][value="' + map[e.key] + '"]');
+    if (el) { el.checked = true; keepDraft(); rerenderForm(); }
+  } else if (e.key === "b" || e.key === "B") {
+    const b = document.getElementById("borderline");
+    if (b) { b.checked = !b.checked; keepDraft(); }
+  }
+});
+app.addEventListener("input", e => { if (e.target && (e.target.id === "reason" || e.target.id === "borderline")) keepDraft(); });
+
+render();
+</script>
+</body>
+</html>

@@ -2,3 +2,10 @@
 private/
 __pycache__/
 .DS_Store
+
+# Human check: published with the results, once the labels are locked
+human-check/packet.json
+human-check/key.json
+human-check/salt.txt
+human-check/label.html
+human-check/meta.json

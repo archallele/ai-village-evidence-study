@@ -20,12 +20,13 @@ An agent in these documents is an AI Village agent. The AI agents that the censu
 | `VALIDATION.md` | Gate record for each layer: contract, input, expected and observed behavior, failures, revisions |
 | `MAP-AUDIT.md` | The full audit of the published map: each screen's rule and gaps, the sample reading before and after adjudication, the model judge |
 | `RUNS.md` | Each run with its size, and what was recorded for every request, model call, claim and mistake |
+| `human-check/PLAN.md` | Plan for a person's blind check of 60 randomly drawn published pairs, committed on 6 December 2026 before any item was labelled: the sample, the controls, the analysis, and the hashes of the files that are published with the results |
 | `CLAIMS.md` | Claim ledger, corpus, splits and component hashes |
 | `SYSTEM-MAP.md` | The observed Village hierarchy and the study's components |
 | `REPRODUCTION.md` | Record of a clean-copy run on 2026-12-06 |
 | `run_all.sh` | Fetches what is missing, rebuilds the derived files and runs the tests |
-| `code/` | Reader and cache (`vlib.py`, `acquire.py`), record lookups (`evidence.py`), exact checks (`checks.py`, `population_exact.py`), derived files (`derive.py`), the phrase search for the 20 November case (`i639_provenance.py`), judge packets, batching and scoring (`r4_packets.py`, `r4_batch.py`, `r4_analysis.py`), label counts (`adjudicated.py`), figures (`figures.py`) |
-| `tests/` | Tests for Layers 0, 1 and 4 |
+| `code/` | Reader and cache (`vlib.py`, `acquire.py`), record lookups (`evidence.py`), exact checks (`checks.py`, `population_exact.py`), derived files (`derive.py`), the phrase search for the 20 November case (`i639_provenance.py`), judge packets, batching and scoring (`r4_packets.py`, `r4_batch.py`, `r4_analysis.py`), label counts (`adjudicated.py`), figures (`figures.py`), the human check's sample, controls and labelling page (`human_check.py`, `human_check_page.html`) |
+| `tests/` | Tests for Layers 0, 1 and 4, and for the human check's packet (`test_human_check.py`, which needs the files published with the results) |
 | `prompts/support-judge-v1.md` | The frozen judge prompt |
 | `eval/` | Frozen reference readings, the six adjudicated label changes, label counts, the judge's verdicts in both passes, reported usage for each judge call, and `batches/`: the items in each judge batch with the hashes of its prompt and input |
 | `data/request-log.jsonl` | Log of the original run on 2026-11-23: URL, time, status, size and SHA-256 for each of its 66 responses |
@@ -49,7 +50,8 @@ The script does not rerun the model judge. The judge's verdicts are in `eval/jud
 ## Withheld
 
 - **Raw responses.** The saved AI Village and GitLab responses are not redistributed. `data/request-log.jsonl` lists each one with its URL, retrieval time, status, size and SHA-256, and `./run_all.sh` fetches the ones it needs again from the public sources.
-- **Blind-review sample.** Eight items, with their key and answer sheet, are held back until a person has labelled them without the judge's or the study's answers. Codex labelled the same eight items blind on 3 December. Its totals are in `codex-review/REVIEW.md`; its label and reason for each item are held back with the sample.
+- **Human check.** The packet, key and salt for the person's blind check stay unpublished until the labels are locked. `human-check/PLAN.md` gives the plan and their hashes.
+- **Earlier blind-review sample.** Eight items, with their key and answer sheet, were held back for a person to label. That sample is retired, because the published Findings discuss some of its items. Codex labelled the same eight items blind on 3 December. Its totals are in `codex-review/REVIEW.md`; its label and reason for each item are held back with the sample.
 - **Local working files.** Other paths under `private/` that the documents name are not published: the model judge's batch inputs and raw outputs (`private/runs/`; the inputs carry whole census records), early orientation reads (`private/raw/`) and a few exploratory derived files. `./run_all.sh` rebuilds `private/cache/`, `private/derived/` and the map archive.
 - **Review brief.** The brief given to Codex is left out. Its instructions are written in terms of local paths and working files that are not published. One row of Codex's claim ledger (S004) is removed because it concerned private working material.
 
