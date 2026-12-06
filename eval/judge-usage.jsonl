@@ -1,0 +1,13 @@
+{"batch":"dev-1","subagent_tokens":82874,"tool_uses":1,"duration_ms":13488,"model":"sonnet (Claude Code subagent)"}
+{"batch":"dev-2","subagent_tokens":83090,"tool_uses":1,"duration_ms":14023,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-1","subagent_tokens":91231,"tool_uses":2,"duration_ms":38240,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-2","subagent_tokens":91955,"tool_uses":2,"duration_ms":38705,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-3","subagent_tokens":90684,"tool_uses":2,"duration_ms":35946,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-4","subagent_tokens":88635,"tool_uses":1,"duration_ms":21556,"model":"sonnet (Claude Code subagent)","note":"did not write its file; resumed once to write it"}
+{"batch":"eval-4-resume","subagent_tokens":90418,"tool_uses":2,"duration_ms":61713,"model":"sonnet (Claude Code subagent)","note":"token figure as reported; may be cumulative for the resumed call"}
+{"batch":"eval-5","subagent_tokens":91000,"tool_uses":2,"duration_ms":36094,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-1r","subagent_tokens":91283,"tool_uses":2,"duration_ms":37773,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-2r","subagent_tokens":91415,"tool_uses":2,"duration_ms":34706,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-3r","subagent_tokens":89873,"tool_uses":3,"duration_ms":32290,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-4r","subagent_tokens":91312,"tool_uses":2,"duration_ms":32714,"model":"sonnet (Claude Code subagent)"}
+{"batch":"eval-5r","subagent_tokens":89814,"tool_uses":3,"duration_ms":32660,"model":"sonnet (Claude Code subagent)"}

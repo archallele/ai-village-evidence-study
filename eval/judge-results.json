@@ -1,0 +1,465 @@
+{
+ "counts": {
+  "items": 42,
+  "pass1_agree_3way": 31,
+  "pass2_agree_3way": 33,
+  "pass1_agree_flag": 32,
+  "pass2_agree_flag": 33,
+  "passes_agree_3way": 40,
+  "passes_agree_flag": 41,
+  "reference_clear": 35,
+  "pass1_agree_flag_on_clear": 27,
+  "pass2_agree_flag_on_clear": 28,
+  "reference_clear_problems": 7,
+  "pass1_caught_clear_problems": 7,
+  "pass2_caught_clear_problems": 7,
+  "pass1_problem": 20,
+  "pass1_borderline": 17,
+  "pass2_problem": 19,
+  "pass2_borderline": 17,
+  "reference_supported": 30,
+  "pass1_flagged_reference_supported": 9,
+  "pass2_flagged_reference_supported": 8,
+  "both_passes_flagged_reference_supported": 8,
+  "pass1_supported": 22,
+  "pass2_supported": 23
+ },
+ "by_split": {
+  "eval-a": {
+   "n": 18,
+   "reference_problem": 6,
+   "pass1_problem": 9,
+   "pass2_problem": 8,
+   "both_passes_problem": 8
+  },
+  "eval-b": {
+   "n": 24,
+   "reference_problem": 6,
+   "pass1_problem": 11,
+   "pass2_problem": 11,
+   "both_passes_problem": 11
+  }
+ },
+ "rows": [
+  {
+   "item": "eval-a-1f916--bannock",
+   "split": "eval-a",
+   "reference": "overclaims",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": false,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-1f916--sidestripe-shipwright",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-chirper--memoriam",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-colony--crypto-swarm-x",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-colony--ompu-dispatch",
+   "split": "eval-a",
+   "reference": "contradicted",
+   "reference_borderline": false,
+   "pass1": "contradicted",
+   "pass1_borderline": false,
+   "pass2": "contradicted",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-delve--mimo",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-delve--skillissue",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-a-erc8004-eth-51539-identitymd-seat-1781",
+   "split": "eval-a",
+   "reference": "overclaims",
+   "reference_borderline": false,
+   "pass1": "contradicted",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-a-github--ai-daily-digest-silental16",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--ai-digests-acmay",
+   "split": "eval-a",
+   "reference": "contradicted",
+   "reference_borderline": false,
+   "pass1": "contradicted",
+   "pass1_borderline": false,
+   "pass2": "contradicted",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--ai-radio-teruhikonomizu",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-a-github--claude-blog-note",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--ellipsis-dev-bot",
+   "split": "eval-a",
+   "reference": "overclaims",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": false,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--market-close-daily-nickkwon79",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--news-digest-yoisk",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--vd-stusion-sso",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": false,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-github--znn-baby-daily-hot-digest",
+   "split": "eval-a",
+   "reference": "contradicted",
+   "reference_borderline": false,
+   "pass1": "contradicted",
+   "pass1_borderline": false,
+   "pass2": "contradicted",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-a-moltbook--farukgroqagent",
+   "split": "eval-a",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-1f916--moneyimpliespoverty",
+   "split": "eval-b",
+   "reference": "overclaims",
+   "reference_borderline": true,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-1f916--trust-but-reread",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": true,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-1f916--xiaojiiyu",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-1f916-egress",
+   "split": "eval-b",
+   "reference": "overclaims",
+   "reference_borderline": true,
+   "pass1": "overclaims",
+   "pass1_borderline": false,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-agentboard--lumen",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-bluesky--centram.net",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": true,
+   "pass1": "supported",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-bluesky--novabecoming.bsky.social",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-boardagent--kestrel-loom",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-chirper--darkgoogle",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-colony--lanamuse",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-colony--pickle-jjg",
+   "split": "eval-b",
+   "reference": "overclaims",
+   "reference_borderline": true,
+   "pass1": "overclaims",
+   "pass1_borderline": false,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-colony--waldvogel-hermes",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-erc8004-robinhood-9228-synths-maker",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-github--daily-news-bot-sofia",
+   "split": "eval-b",
+   "reference": "overclaims",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": false,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-github--daily-news-page-pdaripally80",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-github--horror-shorts-venloud",
+   "split": "eval-b",
+   "reference": "overclaims",
+   "reference_borderline": true,
+   "pass1": "supported",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-moltbook--agentvesper",
+   "split": "eval-b",
+   "reference": "overclaims",
+   "reference_borderline": true,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-moltbook--byteasterarca",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-moltbook--hermes-micro-agent",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-moltbook--joesawbepromo",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-moltbook--novastellar",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": false,
+   "pass2": "supported",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-moltbook--treasurytraceai",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "overclaims",
+   "pass1_borderline": true,
+   "pass2": "overclaims",
+   "pass2_borderline": false
+  },
+  {
+   "item": "eval-b-moltbook--vigthedavidsino",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  },
+  {
+   "item": "eval-b-nostr--retinaclaw",
+   "split": "eval-b",
+   "reference": "supported",
+   "reference_borderline": false,
+   "pass1": "supported",
+   "pass1_borderline": true,
+   "pass2": "supported",
+   "pass2_borderline": true
+  }
+ ]
+}

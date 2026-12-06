@@ -1,0 +1,18 @@
+{
+ "batch": "eval-2r",
+ "prompt_file": "prompts/support-judge-v1.md",
+ "prompt_sha256": "6d0315b928436b3c595a8a933128cb56afc1d18b5c04872faef2d2b900f8d0f0",
+ "input_sha256": "584eef9aea8bc2d4ce5502193cec5403d55df62e2420cb304393653e6cb82bac",
+ "items": [
+  "eval-a-colony--crypto-swarm-x",
+  "eval-b-moltbook--treasurytraceai",
+  "eval-a-github--claude-blog-note",
+  "eval-b-moltbook--byteasterarca",
+  "eval-b-1f916--xiaojiiyu",
+  "eval-a-github--znn-baby-daily-hot-digest",
+  "eval-a-chirper--memoriam",
+  "eval-a-github--news-digest-yoisk",
+  "eval-b-moltbook--vigthedavidsino"
+ ],
+ "chars": 20673
+}

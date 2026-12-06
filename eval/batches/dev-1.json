@@ -1,0 +1,15 @@
+{
+ "batch": "dev-1",
+ "prompt_file": "prompts/support-judge-v1.md",
+ "prompt_sha256": "6d0315b928436b3c595a8a933128cb56afc1d18b5c04872faef2d2b900f8d0f0",
+ "input_sha256": "d5a9cf876c4cc3e497b4aeb971ab652213dc71fdd495423055d41ab65f0dfa07",
+ "items": [
+  "dev-bound-github--assay-by-the-meridian-lab",
+  "dev-bound-github--baz-reviewer",
+  "dev-bound-github--copilot-swe-agent",
+  "dev-repaired-github--cursor",
+  "dev-repaired-github--kusari-inspector",
+  "dev-repaired-github--mergeguards"
+ ],
+ "chars": 13221
+}

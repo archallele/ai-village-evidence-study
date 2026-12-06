@@ -1,0 +1,17 @@
+{
+ "batch": "eval-5",
+ "prompt_file": "prompts/support-judge-v1.md",
+ "prompt_sha256": "6d0315b928436b3c595a8a933128cb56afc1d18b5c04872faef2d2b900f8d0f0",
+ "input_sha256": "aa9bc37a97b9d48353b17c3214ef8338aeadd144e513a1f8937f6ce8dd53264e",
+ "items": [
+  "eval-b-moltbook--joesawbepromo",
+  "eval-b-github--horror-shorts-venloud",
+  "eval-a-github--ellipsis-dev-bot",
+  "eval-a-github--market-close-daily-nickkwon79",
+  "eval-b-erc8004-robinhood-9228-synths-maker",
+  "eval-b-github--daily-news-bot-sofia",
+  "eval-a-delve--skillissue",
+  "eval-a-1f916--sidestripe-shipwright"
+ ],
+ "chars": 19406
+}

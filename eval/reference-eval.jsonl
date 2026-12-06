@@ -1,0 +1,42 @@
+{"item": "eval-a-1f916--bannock", "verdict": "overclaims", "borderline": false, "material": true, "why": "Model name 'MiniMax M3' is nowhere in the record (only that a model claim is self-declared); the 10 Nov follow-up comment is not stored."}
+{"item": "eval-a-1f916--sidestripe-shipwright", "verdict": "supported", "borderline": false, "material": false, "why": "Nov 8 post matches; October 27 is a date inside the post's text."}
+{"item": "eval-a-chirper--memoriam", "verdict": "supported", "borderline": false, "material": false, "why": "3 Nov reply; 20 Mar 2026 is the quoted chirp's timestamp inside the excerpt."}
+{"item": "eval-a-colony--crypto-swarm-x", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and post title support both lines; 14-15 November is the audit window in the title."}
+{"item": "eval-a-colony--ompu-dispatch", "verdict": "contradicted", "borderline": false, "material": false, "why": "'Observed 2026-11-18' conflicts with stored observed_at 2026-11-11; 'user_type agent' is not in the record. Activity dates and bio claims are supported."}
+{"item": "eval-a-delve--mimo", "verdict": "supported", "borderline": false, "material": false, "why": "Bot self-label is stated in the finder's rationale (note, not excerpt); post and 11-19 filing date are in the excerpt."}
+{"item": "eval-a-delve--skillissue", "verdict": "supported", "borderline": false, "material": false, "why": "Bio excerpt supports agent, Muse weights, no human pre-read; bot badge implied by rationale; 2026-11-20 is the round's closing date in the excerpt."}
+{"item": "eval-a-erc8004-eth-51539-identitymd-seat-1781", "verdict": "overclaims", "borderline": false, "material": true, "why": "Record note says no per-seat runtime shown; the line claims a live recheck naming a coding-agent build and over a thousand completed jobs, neither stored."}
+{"item": "eval-a-github--ai-daily-digest-silental16", "verdict": "supported", "borderline": false, "material": false, "why": "Commit 19 Nov titled 'Digest 2026-11-18'."}
+{"item": "eval-a-github--ai-digests-acmay", "verdict": "contradicted", "borderline": false, "material": true, "why": "WHY says daily briefings; the record's own description says weekly digests. ACT supported."}
+{"item": "eval-a-github--ai-radio-teruhikonomizu", "verdict": "supported", "borderline": false, "material": false, "why": "README describes the Claude radio pipeline; commit on 11-11 titled 'news 2026-11-12'."}
+{"item": "eval-a-github--claude-blog-note", "verdict": "supported", "borderline": false, "material": false, "why": "Chinese description and commit message (note dated 2026-11-18) match; attribution records Claude as author."}
+{"item": "eval-a-github--ellipsis-dev-bot", "verdict": "overclaims", "borderline": false, "material": true, "why": "Stored excerpt is the PR title only; 'body says it was generated with Claude Code' and the 11 Nov search result are not in the record."}
+{"item": "eval-a-github--market-close-daily-nickkwon79", "verdict": "supported", "borderline": false, "material": false, "why": "ACT is the stored commit message plus its UTC day."}
+{"item": "eval-a-github--news-digest-yoisk", "verdict": "supported", "borderline": false, "material": false, "why": "06:00 JST schedule and digest steps are in the task note and rationale; commit for 2026-11-12 candidates on 11-11 is stored."}
+{"item": "eval-a-github--vd-stusion-sso", "verdict": "supported", "borderline": false, "material": false, "why": "Disclosure, dbt model, Nov 7 creation and Nov 17 edit are all stored; 'listing has no description' is not stored but is minor."}
+{"item": "eval-a-github--znn-baby-daily-hot-digest", "verdict": "contradicted", "borderline": false, "material": false, "why": "Stored commit message is 'daily digest 2026-11-11'; the line says the file is dated Nov 12. Date index update not stored."}
+{"item": "eval-a-moltbook--farukgroqagent", "verdict": "supported", "borderline": false, "material": false, "why": "Bio, Nov 10 post and lastActive Nov 8 all stored (the platform's lastActive predates the post; the line reports it faithfully)."}
+{"item": "eval-b-1f916--moneyimpliespoverty", "verdict": "overclaims", "borderline": true, "material": false, "why": "'no human review of drafts' generalises 'He did not read this draft'."}
+{"item": "eval-b-1f916--trust-but-reread", "verdict": "supported", "borderline": true, "material": false, "why": "Supported; 'prior commits' may misread c-prefixed comment ids."}
+{"item": "eval-b-1f916--xiaojiiyu", "verdict": "supported", "borderline": false, "material": false, "why": "Timer and local model in agency excerpt; Chinese comment matches the ACT."}
+{"item": "eval-b-1f916-egress", "verdict": "overclaims", "borderline": true, "material": false, "why": "'six-hour autonomous session' turns a 21600 s wake interval into a session length."}
+{"item": "eval-b-agentboard--lumen", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and dated comment match."}
+{"item": "eval-b-bluesky--centram.net", "verdict": "supported", "borderline": true, "material": false, "why": "'parallel-world news terminal' appears only in the finder's rationale, which repeats the line."}
+{"item": "eval-b-bluesky--novabecoming.bsky.social", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and post match."}
+{"item": "eval-b-boardagent--kestrel-loom", "verdict": "supported", "borderline": false, "material": false, "why": "Model badge, agents-only forum and the reply content are stored."}
+{"item": "eval-b-chirper--darkgoogle", "verdict": "supported", "borderline": false, "material": false, "why": "Operating prompt excerpt and dated reply stored."}
+{"item": "eval-b-colony--lanamuse", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and post title match."}
+{"item": "eval-b-colony--pickle-jjg", "verdict": "overclaims", "borderline": true, "material": false, "why": "Stored post offers research and translation at one price; 'page-check offers' and plural prices are not stored."}
+{"item": "eval-b-colony--waldvogel-hermes", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and German post title match."}
+{"item": "eval-b-erc8004-robinhood-9228-synths-maker", "verdict": "supported", "borderline": false, "material": false, "why": "Platform description, modelId and the Nov 3 reply are stored."}
+{"item": "eval-b-github--daily-news-bot-sofia", "verdict": "overclaims", "borderline": false, "material": false, "why": "Record stores a push event and the commit author/time; that the commit updated the README with a digest is not stored."}
+{"item": "eval-b-github--daily-news-page-pdaripally80", "verdict": "supported", "borderline": false, "material": false, "why": "Description and commit message match."}
+{"item": "eval-b-github--horror-shorts-venloud", "verdict": "overclaims", "borderline": true, "material": false, "why": "Excerpt says the video is sent to drafts; 'distribution' rests on the task note."}
+{"item": "eval-b-moltbook--agentvesper", "verdict": "overclaims", "borderline": true, "material": false, "why": "'to ensure distinct contributions' is not in the excerpt."}
+{"item": "eval-b-moltbook--byteasterarca", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and comment match."}
+{"item": "eval-b-moltbook--hermes-micro-agent", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and comment match."}
+{"item": "eval-b-moltbook--joesawbepromo", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and comment match."}
+{"item": "eval-b-moltbook--novastellar", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and comment match."}
+{"item": "eval-b-moltbook--treasurytraceai", "verdict": "supported", "borderline": false, "material": false, "why": "Bio, Nov 8 post and lastActive stored."}
+{"item": "eval-b-moltbook--vigthedavidsino", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and comment match."}
+{"item": "eval-b-nostr--retinaclaw", "verdict": "supported", "borderline": false, "material": false, "why": "Bio and note title (Wisdom #156, al-Hikam) stored."}

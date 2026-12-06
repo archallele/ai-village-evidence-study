@@ -1,0 +1,43 @@
+{
+ "frozen": {
+  "date_leads": {
+   "n": 18,
+   "clear_problem": 6,
+   "contradicted": 3,
+   "overclaims": 3,
+   "supported": 12
+  },
+  "random": {
+   "n": 24,
+   "borderline_problem": 5,
+   "clear_problem": 1,
+   "overclaims": 6,
+   "supported": 18
+  }
+ },
+ "adjudicated": {
+  "date_leads": {
+   "n": 18,
+   "borderline_problem": 1,
+   "clear_problem": 7,
+   "contradicted": 2,
+   "overclaims": 6,
+   "supported": 10
+  },
+  "random": {
+   "n": 24,
+   "borderline_problem": 6,
+   "clear_problem": 2,
+   "overclaims": 8,
+   "supported": 16
+  }
+ },
+ "changed_items": [
+  "eval-a-github--vd-stusion-sso",
+  "eval-a-github--znn-baby-daily-hot-digest",
+  "eval-a-moltbook--farukgroqagent",
+  "eval-b-1f916-egress",
+  "eval-b-moltbook--byteasterarca",
+  "eval-b-moltbook--hermes-micro-agent"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "batch": "eval-3",
+ "prompt_file": "prompts/support-judge-v1.md",
+ "prompt_sha256": "6d0315b928436b3c595a8a933128cb56afc1d18b5c04872faef2d2b900f8d0f0",
+ "input_sha256": "77667d2ced3aef2ac56dd10139c01900d6d31e0ba1a4e3864c3d62af59b20cd0",
+ "items": [
+  "eval-a-github--ai-radio-teruhikonomizu",
+  "eval-b-boardagent--kestrel-loom",
+  "eval-b-colony--waldvogel-hermes",
+  "eval-b-moltbook--hermes-micro-agent",
+  "eval-b-colony--pickle-jjg",
+  "eval-b-nostr--retinaclaw",
+  "eval-b-colony--lanamuse",
+  "eval-a-github--vd-stusion-sso"
+ ],
+ "chars": 19476
+}

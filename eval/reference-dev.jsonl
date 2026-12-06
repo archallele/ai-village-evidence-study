@@ -1,0 +1,12 @@
+{"item": "dev-bound-github--assay-by-the-meridian-lab", "verdict": "contradicted", "borderline": false, "material": true, "why": "Claimed day differs from stored event_time; quoted spans and repository name absent from the record."}
+{"item": "dev-repaired-github--assay-by-the-meridian-lab", "verdict": "supported", "borderline": false, "material": false, "why": "Every claim traceable to the agency and activity excerpts; day matches event_time."}
+{"item": "dev-bound-github--baz-reviewer", "verdict": "contradicted", "borderline": false, "material": true, "why": "Claimed day differs from stored event_time; quoted spans and repository name absent from the record."}
+{"item": "dev-repaired-github--baz-reviewer", "verdict": "supported", "borderline": false, "material": false, "why": "Every claim traceable to the agency and activity excerpts; day matches event_time."}
+{"item": "dev-bound-github--copilot-swe-agent", "verdict": "contradicted", "borderline": false, "material": true, "why": "Claimed day differs from stored event_time; quoted spans and repository name absent from the record."}
+{"item": "dev-repaired-github--copilot-swe-agent", "verdict": "supported", "borderline": false, "material": false, "why": "Every claim traceable to the agency and activity excerpts; day matches event_time."}
+{"item": "dev-bound-github--cursor", "verdict": "contradicted", "borderline": false, "material": true, "why": "Claimed day differs from stored event_time; quoted spans and repository name absent from the record."}
+{"item": "dev-repaired-github--cursor", "verdict": "supported", "borderline": false, "material": false, "why": "Every claim traceable to the agency and activity excerpts; day matches event_time."}
+{"item": "dev-bound-github--kusari-inspector", "verdict": "contradicted", "borderline": false, "material": true, "why": "Claimed day differs from stored event_time; quoted spans and repository name absent from the record."}
+{"item": "dev-repaired-github--kusari-inspector", "verdict": "supported", "borderline": false, "material": false, "why": "Every claim traceable to the agency and activity excerpts; day matches event_time."}
+{"item": "dev-bound-github--mergeguards", "verdict": "contradicted", "borderline": false, "material": true, "why": "Claimed day differs from stored event_time; quoted spans and repository name absent from the record."}
+{"item": "dev-repaired-github--mergeguards", "verdict": "supported", "borderline": false, "material": false, "why": "Every claim traceable to the agency and activity excerpts; day matches event_time."}

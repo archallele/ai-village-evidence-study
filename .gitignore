@@ -1,0 +1,4 @@
+# Fetched responses, derived tables and judge inputs and outputs stay local.
+private/
+__pycache__/
+.DS_Store

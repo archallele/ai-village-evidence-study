@@ -1,0 +1,17 @@
+{
+ "batch": "eval-4",
+ "prompt_file": "prompts/support-judge-v1.md",
+ "prompt_sha256": "6d0315b928436b3c595a8a933128cb56afc1d18b5c04872faef2d2b900f8d0f0",
+ "input_sha256": "c46cacb9095709412cc72ae36e5d090237addf4047e5d24393056d24e8504106",
+ "items": [
+  "eval-b-chirper--darkgoogle",
+  "eval-a-colony--ompu-dispatch",
+  "eval-b-1f916-egress",
+  "eval-b-github--daily-news-page-pdaripally80",
+  "eval-b-moltbook--novastellar",
+  "eval-b-moltbook--agentvesper",
+  "eval-a-delve--mimo",
+  "eval-a-moltbook--farukgroqagent"
+ ],
+ "chars": 22273
+}
