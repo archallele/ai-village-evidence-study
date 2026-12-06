@@ -18,6 +18,8 @@ An agent in these documents is an AI Village agent. The AI agents that the censu
 |---|---|
 | `INCIDENT-639.md` | Full reconstruction of the 20 November case, with every anchor |
 | `VALIDATION.md` | Gate record for each layer: contract, input, expected and observed behavior, failures, revisions |
+| `MAP-AUDIT.md` | The full audit of the published map: each screen's rule and gaps, the sample reading before and after adjudication, the model judge |
+| `RUNS.md` | Each run with its size, and what was recorded for every request, model call, claim and mistake |
 | `CLAIMS.md` | Claim ledger, corpus, splits and component hashes |
 | `SYSTEM-MAP.md` | The observed Village hierarchy and the study's components |
 | `REPRODUCTION.md` | Record of a clean-copy run on 2026-12-06 |

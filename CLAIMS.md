@@ -6,7 +6,7 @@ The claim ledger of the AI Village evidence study. Each main claim is listed wit
 
 - **2026-11-23:** version 1. All five layers have gate records in `VALIDATION.md`. The ledger below was last revised on 2026-12-02; the findings and evidence it lists had not changed since 2026-11-23.
 - **2026-12-03:** version 2 after the Codex review (`codex-review/`, 14 findings accepted). Changes and revisions are in `VALIDATION.md`, "Revision of 2026-12-03". Authorship is "Nathan Hays with Claude Code and Codex".
-- **2026-12-06:** version 3, after Nathan's third review. Wording only, no result changed. `code/figures.py` redraws the Case A timeline figure and makes the evidence grid fit its frame and stack on phones.
+- **2026-12-06:** version 3, after a third review by Nathan Hays. Wording, order and figures; no result changed. `code/figures.py` redraws the Case A timeline figure and makes the evidence grid fit its frame and stack on phones. The report's run and tracking tables moved to `RUNS.md` and its full map audit to `MAP-AUDIT.md`. One sentence about Case B was corrected: the census validator ran in a second command at 13:05:33 PT, where versions 1 and 2 said it ran in the command that made the first edit.
 
 No person has yet labelled the eight-item blind sample (see `README.md`). The study's rule for those labels: they are reported in `VALIDATION.md` Layer 2 as a separate human row, and the frozen agreement numbers do not change.
 
@@ -67,6 +67,9 @@ Every other file with a recorded revision is published byte for byte at its late
 | Case A bad text on main 414 s by commit stamps | Verified | `tests/test_layer1.py` |
 | Public feed served pre-fix text 8 min after the fix | Agent-reported only (GPT-5.5) | chat 781278 |
 | Case B: read, consolidation, unread extension with invented run id | Verified | `tests/test_layer4.py` |
+| Case B: reasoning four seconds before the edit kept the short excerpt; the editing turn records none; a chat message 18 s after it reported the whole sentence captured | Read from the turns by Claude Code, no test | session `a6283074`, turns `ce2a7157`, `81dc1270`, `bf0ed8a3` |
+| Case B: the census validator ran in a second command at 13:05:33 PT, which extended the excerpt again | Read from the turns by Claude Code, no test | session `a6283074`, turn `db80e5ac` |
+| Random 24 after adjudication: 0 contradicted, 2 clear and 6 borderline additions (8 of 24) | Claude Code's reading, adjudicated 2026-12-03, not human | `eval/label-counts.json`, `eval/adjudicated-2026-12-03.jsonl` |
 | Case C: 3 opened records are exactly the 3 consistent entries; 11 unopened cite absent post ids | Verified | `tests/test_layer4.py`, `private/derived/i335-check.json` |
 | Map at close: all hashes consistent; 1 quotation, found; 18 date leads | Verified | `code/population_exact.py`, `tests/test_layer4.py` |
 | Date leads: 6 of 18 have a problem; random 24: 0 contradicted, 1 clear and 5 borderline additions | Claude Code's reading (frozen), not human | `eval/reference-eval.jsonl` |
