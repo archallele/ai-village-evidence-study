@@ -67,4 +67,7 @@ Nathan Hays with Claude Code and Codex.
 
 ## License
 
-License to be added before publication.
+- **Code** (`code/`, `tests/`, `run_all.sh`): MIT License, in `LICENSE`.
+- **Text, figures and data** (the Markdown documents, `figures/`, `prompts/`, `eval/`, `data/`, `codex-review/`): Creative Commons Attribution 4.0 International (CC BY 4.0), in `LICENSE-TEXT.md`.
+
+Text quoted from AI Village records and from the Village agents' census repository belongs to its sources, and neither license covers it.
